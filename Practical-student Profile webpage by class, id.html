@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile</title>
+
+    <style>
+        /* 1. Element Selector */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: navy;
+            text-align: center;
+        }
+        .profile-card {
+            background-color: white;
+            width: 350px;
+            margin: 20px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px #ccc;
+        }
+
+        .student-name {
+            color: green;
+            font-size: 24px;
+            text-align: center;
+        }
+
+        .info {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+
+       
+        #student-id {
+            color: red;
+            font-weight: bold;
+        }
+
+        
+        input[type="email"] {
+            border: 2px solid blue;
+            padding: 8px;
+            border-radius: 5px;
+        }
+
+       
+        .profile-card p {
+            line-height: 1.6;
+        }
+
+       
+        p {
+            color: gray;
+        }
+
+        .highlight {
+            color: orange;
+        }
+
+        #special {
+            color: purple;
+        }
+
+      
+        .profile-card {
+            font-family: Georgia, serif;
+            color: darkslategray;
+        }
+
+        .profile-card span {
+            
+            font-style: italic;
+        }
+
+        button {
+            background-color: navy;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Student Profile</h1>
+
+    <div class="profile-card">
+
+        <h2 class="student-name">Abhinav Kaushal</h2>
+
+        <p class="info">
+            <strong>Student ID:</strong>
+            <span id="student-id">2610990074</span>
+        </p>
+
+        <p class="info">
+            <strong>Course:</strong>
+            <span>Bachelor of Computer Applications</span>
+        </p>
+
+        <p class="info">
+            <strong>Year:</strong>
+            <span>1st Year</span>
+        </p>
+
+        <p class="info">
+            <strong>Email:</strong>
+            <span>Abhinav@example.com</span>
+        </p>
+
+        <p class="highlight">
+            This paragraph demonstrates a class selector.
+        </p>
+
+        <p id="special" class="highlight">
+            This paragraph demonstrates CSS specificity.
+        </p>
+
+        <h3>Contact Student</h3>
+
+        <input type="email"
+               placeholder="Enter your email">
+
+        <br><br>
+
+        <button>View Profile</button>
+
+    </div>
+
+</body>
+</html>
