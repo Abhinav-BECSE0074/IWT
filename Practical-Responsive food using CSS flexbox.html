@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delicious Food Menu</title>
+
+    <style>
+       
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff8f0;
+            color: #333;
+        }
+
+       
+        header {
+            background-color: #e85d04;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin-bottom: 8px;
+        }
+
+        
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            background-color: #333;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffba08;
+        }
+
+        
+        .menu-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+       
+        .food-card {
+            background-color: white;
+            width: 260px;
+            flex: 1 1 250px;
+            max-width: 350px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .food-info {
+            padding: 18px;
+
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .food-info h2 {
+            color: #d9480f;
+            margin-bottom: 10px;
+        }
+
+        .food-info p {
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            color: #16834a;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: auto;
+            margin-bottom: 12px;
+        }
+
+        button {
+            background-color: #e85d04;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background-color: #b93808;
+        }
+
+        
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+       
+        @media (max-width: 768px) {
+            .menu-container {
+                gap: 18px;
+            }
+
+            .food-card {
+                flex: 1 1 220px;
+            }
+        }
+
+        
+        @media (max-width: 480px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .menu-container {
+                flex-direction: column;
+                align-items: center;
+                padding: 12px;
+            }
+
+            .food-card {
+                width: 100%;
+                max-width: 100%;
+                flex: none;
+            }
+
+            header h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+   
+    <header>
+        <h1>🍕 Delicious Food Corner</h1>
+        <p>Fresh Food | Great Taste | Best Quality</p>
+    </header>
+
+   
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Food Menu</a>
+        <a href="#special">Special Offers</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    
+    <main class="menu-container" id="menu">
+
+        
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600"
+                 alt="Pizza">
+
+            <div class="food-info">
+                <h2>Cheese Pizza</h2>
+                <p>Delicious pizza topped with
+                   fresh vegetables and mozzarella cheese.</p>
+                <div class="price">₹199</div>
+                <button>Order Now</button>
+            </div>
+        </div>
+
+       
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"
+                 alt="Burger">
+
+            <div class="food-info">
+                <h2>Veg Burger</h2>
+                <p>Fresh vegetable burger with
+                   crispy patty and special sauce.</p>
+                <div class="price">₹129</div>
+                <button>Order Now</button>
+            </div>
+        </div>
+
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600"
+                 alt="Grilled food">
+
+            <div class="food-info">
+                <h2>Grilled Sandwich</h2>
+                <p>Healthy grilled sandwich
+                   filled with fresh vegetables.</p>
+                <div class="price">₹99</div>
+                <button>Order Now</button>
+            </div>
+        </div>
+
+        
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600"
+                 alt="Donuts">
+
+            <div class="food-info">
+                <h2>Chocolate Donut</h2>
+                <p>Soft and delicious chocolate
+                   donut with sweet topping.</p>
+                <div class="price">₹79</div>
+                <button>Order Now</button>
+            </div>
+        </div>
+
+    </main>
+
+   
+    <footer id="contact">
+        <p>© 2026 Delicious Food Corner</p>
+        <p>Contact: foodcorner@example.com</p>
+    </footer>
+
+</body>
+</html>
