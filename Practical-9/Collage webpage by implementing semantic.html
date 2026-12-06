@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Accessible student portal: view courses, read notices, log in and send feedback.">
+  <title>Student Portal - Chitkara University</title>
+
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6fb; color: #1b1b1b; line-height: 1.6; font-size: 1.05rem; }
+    html { scroll-behavior: smooth; }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+   
+    .skip-link { position: absolute; left: 10px; top: -60px; background: #ffc107; color: #000; padding: 10px 16px; font-weight: bold; z-index: 10; border-radius: 4px; }
+    .skip-link:focus { top: 10px; }
+
+    
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+      outline: 3px solid #000; box-shadow: 0 0 0 6px #ffc107; outline-offset: 1px;
+    }
+
+    header { background: #1a237e; color: #fff; padding: 12px 20px; display: flex; align-items: center; gap: 15px; }
+    header img { width: 56px; height: 56px; }
+    header h1 { margin: 0; font-size: 1.5rem; }
+
+    nav { background: #283593; padding: 6px; }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; }
+    nav a { color: #fff; text-decoration: none; padding: 12px 16px; display: block; min-height: 24px; }
+    nav a:hover { background: #3949ab; text-decoration: underline; }
+
+    main { max-width: 900px; margin: auto; padding: 20px; }
+    section, aside { background: #fff; padding: 15px 20px; margin-bottom: 20px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+    h2 { color: #1a237e; margin-top: 0; }
+    figure { margin: 0 0 15px; }
+    figure img { max-width: 100%; height: auto; border-radius: 6px; }
+    figcaption { font-size: .9rem; color: #444; }
+
+    .cards { display: flex; flex-wrap: wrap; gap: 15px; padding: 0; list-style: none; }
+    .cards li { flex: 1 1 180px; background: #e8eaf6; padding: 15px; border-radius: 6px; text-align: center; }
+    .number { display: block; font-size: 1.8rem; font-weight: bold; color: #1a237e; }
+
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; }
+    caption { text-align: left; font-weight: bold; padding-bottom: 6px; }
+    th, td { border: 1px solid #666; padding: 8px; text-align: left; vertical-align: top; }
+    thead th { background: #1a237e; color: #fff; }
+
+    
+    summary { display: inline-block; background: #1a237e; color: #fff; padding: 10px 20px; border-radius: 4px; cursor: pointer; min-height: 24px; }
+    summary:hover { background: #3949ab; }
+    details p { margin: 8px 0 0; background: #e3f2fd; color: #0d47a1; border: 2px solid #0d47a1; border-radius: 4px; padding: 8px 12px; }
+
+    .notice { border-left: 5px solid #8a6100; background: #fff8e1; padding: 8px 12px; margin-bottom: 10px; }
+
+    .group-label { font-weight: bold; margin: 14px 0 4px; }
+    label { display: block; margin-top: 14px; font-weight: bold; }
+    .hint { font-size: .9rem; color: #444; margin: 2px 0 0; font-weight: normal; }
+    .required { color: #b71c1c; }
+    input[type="text"], input[type="email"], input[type="password"], select, textarea {
+      width: 100%; padding: 10px; margin-top: 4px; border: 2px solid #555; border-radius: 4px; font-size: 1rem; box-sizing: border-box; background: #fff; color: #000;
+    }
+    
+    input:user-invalid, select:user-invalid, textarea:user-invalid { border-color: #b71c1c; background: #fff5f5; }
+    input:user-valid, select:user-valid, textarea:user-valid { border-color: #1b5e20; }
+    .inline-label { display: inline; font-weight: normal; margin: 0 15px 0 4px; }
+    input[type="radio"] { width: 20px; height: 20px; vertical-align: middle; }
+
+    button { background: #1a237e; color: #fff; border: 2px solid #1a237e; padding: 12px 22px; margin: 15px 8px 0 0; border-radius: 4px; font-size: 1rem; cursor: pointer; min-height: 44px; }
+    button:hover { background: #3949ab; }
+    button.secondary { background: #fff; color: #1a237e; }
+    button.secondary:hover { background: #e8eaf6; }
+
+    
+    .message { display: none; padding: 10px 14px; border-radius: 4px; margin-top: 15px; border: 2px solid; }
+    .message:target { display: block; }
+    .message a { color: inherit; font-weight: bold; }
+    .success { background: #e8f5e9; color: #1b5e20; border-color: #1b5e20; }
+
+    footer { background: #1a237e; color: #fff; text-align: center; padding: 12px; }
+    footer a { color: #ffd54f; }
+
+    @media (max-width: 600px) { nav ul { flex-direction: column; } header { flex-direction: column; text-align: center; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <img src="logo.png" alt="College Name logo: letter C inside a gold circle" width="56" height="56">
+    <h1>Chitkara University - Student Portal</h1>
+  </header>
+
+  <nav aria-label="Main menu">
+    <ul>
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#notices">Notices</a></li>
+      <li><a href="#login">Login</a></li>
+      <li><a href="#feedback">Feedback</a></li>
+    </ul>
+  </nav>
+
+  <main id="main" tabindex="-1">
+
+    <section id="dashboard" aria-labelledby="dashboard-h">
+      <h2 id="dashboard-h">Dashboard</h2>
+      <figure>
+        <img src="banner copy.jpg" alt="Illustration of a college building with the text Welcome to the Student Portal" width="1000" height="300">
+        <figcaption>Welcome to the student portal.</figcaption>
+      </figure>
+      <ul class="cards">
+        <li><span class="number">5</span> Enrolled courses</li>
+        <li><span class="number">82%</span> Attendance</li>
+        <li><span class="number">3</span> New notices</li>
+      </ul>
+    </section>
+
+    <section id="courses" aria-labelledby="courses-h">
+      <h2 id="courses-h">My Courses</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Courses in the current semester (click View to see details)</caption>
+          <thead>
+            <tr><th scope="col">Code</th><th scope="col">Course</th><th scope="col">Faculty</th><th scope="col">Details</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">CS101</th><td> Structured Programming</td><td>Dr. Reema </td>
+                <td><details><summary aria-label="View details of Programming Basics">View</summary><p>Credits: 4. Room 201. Monday 10 AM.</p></details></td></tr>
+            <tr><th scope="row">CS102</th><td>Web Technologies</td><td>Dr. Renu Popli</td>
+                <td><details><summary aria-label="View details of Web Technologies">View</summary><p>Credits: 3. Lab 3. Wednesday 11 AM.</p></details></td></tr>
+            <tr><th scope="row">CS103</th><td>FCS</td><td>Dr. M. Khan</td>
+                <td><details><summary aria-label="View details of Database Systems">View</summary><p>Credits: 4. Room 105. Friday 9 AM.</p></details></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="notices" aria-labelledby="notices-h">
+      <h2 id="notices-h">Notices</h2>
+      <article class="notice"><h3>Exams</h3><p><time datetime="2026-03-10">10 Nov</time>: Mid-semester exams start from 18 Nov.</p></article>
+      <article class="notice"><h3>Library</h3><p><time datetime="2026-03-08">8 Nov</time>: Library stays open till 8 PM during exams.</p></article>
+      <article class="notice"><h3>Assignments</h3><p><time datetime="2026-03-05">5 Nov</time>: Last date to submit assignments is 12 Nov.</p></article>
+    </section>
+
+    <section id="login" aria-labelledby="login-h">
+      <h2 id="login-h">Student Login</h2>
+      <p>Fields marked <span class="required" aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+
+     
+      <form action="#login-success" method="get">
+        <label for="roll">Roll number <span class="required" aria-hidden="true">*</span></label>
+        <input type="text" id="roll" name="roll" autocomplete="username" required aria-required="true"
+               pattern="[0-9]{10}" title="Enter the 10 digit roll number, for example 2610990001" aria-describedby="roll-hint">
+        <p class="hint" id="roll-hint">10 digits. Example: 2610990001</p>
+
+        <label for="password">Password <span class="required" aria-hidden="true">*</span></label>
+        <input type="password" id="password" autocomplete="current-password" required aria-required="true"
+               minlength="6" title="Password must be at least 6 characters" aria-describedby="pass-hint">
+        <p class="hint" id="pass-hint">At least 6 characters.</p>
+
+        <button type="submit">Login</button>
+        <button type="reset" class="secondary">Clear</button>
+      </form>
+
+      <div id="login-success" class="message success" role="alert">
+        Login successful. Welcome to the student portal. <a href="#login">Close</a>
+      </div>
+    </section>
+
+    <section id="feedback" aria-labelledby="feedback-h">
+      <h2 id="feedback-h">Send Feedback</h2>
+      <form action="#feedback-success" method="get">
+        <label for="fname">Full name <span class="required" aria-hidden="true">*</span></label>
+        <input type="text" id="fname" name="fname" autocomplete="name" required aria-required="true">
+
+        <label for="email">Email <span class="required" aria-hidden="true">*</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" required aria-required="true" aria-describedby="email-hint">
+        <p class="hint" id="email-hint">Example: name@Chitara.edu.in</p>
+
+        <label for="topic">Topic <span class="required" aria-hidden="true">*</span></label>
+        <select id="topic" name="topic" required aria-required="true">
+          <option value="">Select a topic</option>
+          <option>Courses</option><option>Library</option><option>Hostel</option><option>Website</option>
+        </select>
+
+        <p class="group-label" id="rating-label">How was your experience?</p>
+        <div role="radiogroup" aria-labelledby="rating-label">
+          <input type="radio" id="r1" name="rating" value="Good" checked><label for="r1" class="inline-label">Good</label>
+          <input type="radio" id="r2" name="rating" value="Average"><label for="r2" class="inline-label">Average</label>
+          <input type="radio" id="r3" name="rating" value="Poor"><label for="r3" class="inline-label">Poor</label>
+        </div>
+
+        <label for="comments">Comments <span class="required" aria-hidden="true">*</span></label>
+        <textarea id="comments" name="comments" rows="4" required aria-required="true"></textarea>
+
+        <button type="submit">Submit feedback</button>
+        <button type="reset" class="secondary">Clear</button>
+      </form>
+
+      <div id="feedback-success" class="message success" role="alert">
+        Thank you. Your feedback has been submitted. <a href="#feedback">Close</a>
+      </div>
+    </section>
+
+    <aside aria-labelledby="help-h">
+      <h2 id="help-h">Need help?</h2>
+      <p>Contact the helpdesk at <a href="mailto:helpdesk@collage.edu">helpdesk@Chitkara.edu.in</a>.</p>
+    </aside>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Chitkara University </p>
+  </footer>
+
+</body>
+</html>
+
