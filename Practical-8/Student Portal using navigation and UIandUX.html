@@ -158,61 +158,7 @@
     <p>&copy; 2026 College Name | Helpdesk: helpdesk@Chitkara.edu</p>
   </footer>
 
-  <script>
-    function showMessage(id, type, text) {
-      var box = document.getElementById(id);
-      box.className = "message " + type;
-      box.textContent = text;
-      box.style.display = "block";
-    }
-
-    
-    var buttons = document.querySelectorAll(".view-btn");
-    for (var i = 0; i < buttons.length; i++) {
-      buttons[i].addEventListener("click", function () {
-        showMessage("courseMsg", "info", "Opening details for " + this.getAttribute("data-course") + "...");
-      });
-    }
-
-   
-    document.getElementById("loginForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      var roll = document.getElementById("roll").value.trim();
-      var pass = document.getElementById("password").value;
-      if (roll === "" || pass === "") {
-        showMessage("loginMsg", "error", "Please enter both roll number and password.");
-      } else if (pass.length < 6) {
-        showMessage("loginMsg", "error", "Password must be at least 6 characters.");
-      } else {
-        showMessage("loginMsg", "success", "Login successful. Welcome, " + roll + "!");
-      }
-    });
-
-   
-    document.getElementById("feedbackForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      var name = document.getElementById("fname").value.trim();
-      var email = document.getElementById("email").value.trim();
-      var topic = document.getElementById("topic").value;
-      var text = document.getElementById("comments").value.trim();
-      var emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
-
-      if (name === "" || email === "" || topic === "" || text === "") {
-        showMessage("feedbackMsg", "error", "Please fill in all the fields.");
-      } else if (!emailOk) {
-        showMessage("feedbackMsg", "error", "Please enter a valid email address.");
-      } else {
-        showMessage("feedbackMsg", "success", "Thank you, " + name + "! Your feedback has been submitted.");
-        this.reset();
-      }
-    });
-
-    
-    document.addEventListener("reset", function () {
-      document.getElementById("loginMsg").style.display = "none";
-      document.getElementById("feedbackMsg").style.display = "none";
-    });
-  </script>
-
 </body>
 </html>
+
+  
