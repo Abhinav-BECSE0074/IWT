@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap Grid and Utility Classes</title>
+
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+  
+  <nav class="navbar navbar-dark bg-dark">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center">
+      <a class="navbar-brand fw-bold" href="#home">Chitkara Club</a>
+      <ul class="nav flex-wrap">
+        <li class="nav-item"><a class="nav-link text-white" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#cards">Events</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#layout">Layout</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#grid">Grid</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#utilities">Utilities</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  
+  <header id="home" class="bg-primary text-white text-center py-5">
+    <div class="container">
+      <h1 class="display-4 fw-bold">Welcome to Campus Club</h1>
+      <p class="lead mb-4">A responsive page built with the Bootstrap grid and utility classes</p>
+      <a href="#cards" class="btn btn-warning btn-lg me-2">View Events</a>
+      <a href="#grid" class="btn btn-outline-light btn-lg">See Grid</a>
+    </div>
+  </header>
+
+  <main class="container my-5">
+
+                    
+    <section id="cards" class="mb-5">
+      <h2 class="text-primary border-bottom border-3 border-warning pb-2 mb-4">Upcoming Events</h2>
+      <div class="row g-4">
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <span class="badge bg-danger mb-2">Tech</span>
+              <h5 class="card-title">Hackathon</h5>
+              <p class="card-text">24 hours of coding with prizes for the best projects.</p>
+            </div>
+            <div class="card-footer text-muted">20 November, CS Lab</div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <span class="badge bg-success mb-2">Culture</span>
+              <h5 class="card-title">Dance Night</h5>
+              <p class="card-text">Solo and group dance performances on the main stage.</p>
+            </div>
+            <div class="card-footer text-muted">21 November, Auditorium</div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <span class="badge bg-info text-dark mb-2">Sports</span>
+              <h5 class="card-title">Cricket Match</h5>
+              <p class="card-text">Inter-department cricket final. Come and cheer for your team.</p>
+            </div>
+            <div class="card-footer text-muted">22 November, Ground</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    
+    <section id="layout" class="mb-5">
+      <h2 class="text-primary border-bottom border-3 border-warning pb-2 mb-4">Page Layout</h2>
+      <div class="row g-4">
+
+        <div class="col-lg-8">
+          <div class="bg-white border rounded p-4 h-100">
+            <h4>About the Club</h4>
+            <p>Campus Club organises technical, cultural and sports events for all students.
+               Anyone can join. We meet every Friday after classes.</p>
+            <p class="mb-0">This block uses <code>col-lg-8</code>. It takes 8 of 12 columns on large screens.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="bg-white border rounded p-4 h-100">
+            <h4>Quick Links</h4>
+            <ul class="list-group">
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Members <span class="badge bg-primary rounded-pill">120</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Events <span class="badge bg-primary rounded-pill">12</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                Notices <span class="badge bg-primary rounded-pill">3</span>
+              </li>
+            </ul>
+            <p class="mt-3 mb-0">This block uses <code>col-lg-4</code>.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    
+    <section id="grid" class="mb-5">
+      <h2 class="text-primary border-bottom border-3 border-warning pb-2 mb-4">Grid System Demo</h2>
+      <p>The grid has 12 columns per row. Each demo row below adds up to 12.</p>
+
+      <p class="fw-bold mb-1">Three equal columns: <code>col</code> <code>col</code> <code>col</code></p>
+      <div class="row text-center mb-3">
+        <div class="col bg-primary text-white p-3 border">col</div>
+        <div class="col bg-secondary text-white p-3 border">col</div>
+        <div class="col bg-success text-white p-3 border">col</div>
+      </div>
+
+      <p class="fw-bold mb-1">Different widths: <code>col-8</code> + <code>col-4</code></p>
+      <div class="row text-center mb-3">
+        <div class="col-8 bg-danger text-white p-3 border">col-8</div>
+        <div class="col-4 bg-warning p-3 border">col-4</div>
+      </div>
+
+      <p class="fw-bold mb-1">Four columns: <code>col-6 col-md-3</code> (2 per row on phones, 4 on tablets)</p>
+      <div class="row text-center mb-3">
+        <div class="col-6 col-md-3 bg-info p-3 border">1</div>
+        <div class="col-6 col-md-3 bg-info p-3 border">2</div>
+        <div class="col-6 col-md-3 bg-info p-3 border">3</div>
+        <div class="col-6 col-md-3 bg-info p-3 border">4</div>
+      </div>
+
+      <p class="fw-bold mb-1">Offset (empty space on the left): <code>col-md-6 offset-md-3</code></p>
+      <div class="row text-center mb-3">
+        <div class="col-md-6 offset-md-3 bg-dark text-white p-3 border">centred with offset-md-3</div>
+      </div>
+
+      <p class="fw-bold mb-1">Nested grid: a row inside a column</p>
+      <div class="row text-center">
+        <div class="col-md-8">
+          <div class="bg-light border p-2">
+            col-md-8
+            <div class="row mt-2">
+              <div class="col-6 bg-primary text-white p-2">nested 6</div>
+              <div class="col-6 bg-success text-white p-2">nested 6</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 bg-secondary text-white p-3">col-md-4</div>
+      </div>
+    </section>
+
+    
+    <section id="utilities" class="mb-5">
+      <h2 class="text-primary border-bottom border-3 border-warning pb-2 mb-4">Utility Classes</h2>
+
+      <div class="row g-4">
+
+       
+        <div class="col-md-6 col-lg-4">
+          <div class="bg-white border rounded p-3 h-100">
+            <h5>Spacing</h5>
+            <p class="mb-2"><code>m-*</code> margin, <code>p-*</code> padding (0 to 5)</p>
+            <div class="bg-warning p-4 mb-2">p-4 (large padding)</div>
+            <div class="bg-warning p-1 mb-2">p-1 (small padding)</div>
+            <div class="bg-warning px-5 py-1">px-5 py-1</div>
+          </div>
+        </div>
+
+       
+        <div class="col-md-6 col-lg-4">
+          <div class="bg-white border rounded p-3 h-100">
+            <h5>Colours and Text</h5>
+            <p class="text-primary mb-1">text-primary</p>
+            <p class="text-success mb-1">text-success</p>
+            <p class="text-danger mb-1">text-danger</p>
+            <p class="fw-bold mb-1">fw-bold</p>
+            <p class="fst-italic mb-1">fst-italic</p>
+            <p class="text-uppercase mb-1">text-uppercase</p>
+            <p class="text-decoration-underline mb-1">text-decoration-underline</p>
+            <p class="text-center bg-light mb-0">text-center</p>
+          </div>
+        </div>
+
+       
+        <div class="col-md-6 col-lg-4">
+          <div class="bg-white border rounded p-3 h-100">
+            <h5>Borders and Shadows</h5>
+            <div class="border border-primary border-3 p-2 mb-2">border border-3</div>
+            <div class="border rounded-pill p-2 mb-2 text-center">rounded-pill</div>
+            <div class="border rounded-circle d-flex align-items-center justify-content-center mb-2"
+                 style="width: 80px; height: 80px;">circle</div>
+            <div class="shadow p-2">shadow</div>
+          </div>
+        </div>
+
+      
+        <div class="col-md-6">
+          <div class="bg-white border rounded p-3 h-100">
+            <h5>Flex Utilities</h5>
+            <p class="mb-1"><code>d-flex justify-content-between</code></p>
+            <div class="d-flex justify-content-between bg-light border p-2 mb-3">
+              <span>Left</span><span>Middle</span><span>Right</span>
+            </div>
+            <p class="mb-1"><code>d-flex justify-content-center gap-3</code></p>
+            <div class="d-flex justify-content-center gap-3 bg-light border p-2 mb-3">
+              <span class="badge bg-primary">One</span>
+              <span class="badge bg-success">Two</span>
+              <span class="badge bg-danger">Three</span>
+            </div>
+            <p class="mb-1"><code>d-flex flex-column</code></p>
+            <div class="d-flex flex-column bg-light border p-2">
+              <span>Top</span><span>Bottom</span>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="col-md-6">
+          <div class="bg-white border rounded p-3 h-100">
+            <h5>Sizing and Display</h5>
+            <div class="bg-primary text-white p-2 mb-2 w-25">w-25</div>
+            <div class="bg-primary text-white p-2 mb-2 w-50">w-50</div>
+            <div class="bg-primary text-white p-2 mb-3 w-100">w-100</div>
+
+            <p class="mb-1"><code>d-none d-md-block</code> (visible on tablet and bigger)</p>
+            <div class="d-none d-md-block bg-success text-white p-2 mb-2">You can see this on tablets and desktops</div>
+
+            <p class="mb-1"><code>d-block d-md-none</code> (visible only on phones)</p>
+            <div class="d-block d-md-none bg-danger text-white p-2">You can see this only on phones</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  
+  <footer class="bg-dark text-white text-center py-3">
+    <p class="mb-0">&copy;  Chitkara club </p>
+  </footer>
+
+</body>
+</html>
