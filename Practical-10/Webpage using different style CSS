@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Demo: Inline, Internal and External</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  
+  <style>
+    
+    .demo p { margin: 6px 0; }
+
+    
+    .highlight { background-color: yellow; padding: 2px 6px; }
+
+
+    #special { color: #c62828; font-weight: bold; }
+
+    
+    .group-a, .group-b { border: 2px dashed #1a237e; padding: 4px 10px; display: inline-block; }
+
+   
+    .descendant em { color: #6a1b9a; }
+
+    
+    .child-demo > span { color: #00695c; font-weight: bold; }
+
+    
+    h3 + p { color: #e65100; }
+
+    
+    a[target="_blank"] { color: #ad1457; }
+
+    
+    .hover-btn { background: #1a237e; color: white; padding: 8px 16px; border-radius: 4px; display: inline-block; }
+    .hover-btn:hover { background: #ffc107; color: black; }
+    .list-demo li:first-child { font-weight: bold; }
+    .list-demo li:nth-child(even) { color: #1565c0; }
+
+    
+    .first-letter::first-letter { font-size: 2.2em; color: #c62828; font-weight: bold; }
+    .before-demo::before { content: "Note: "; font-weight: bold; color: #1a237e; }
+
+    
+    .cascade { color: blue; }   /* internal: beats external, loses to inline */
+
+    
+    .unit-bar { background: #1a237e; color: white; padding: 4px 8px; margin: 4px 0; white-space: nowrap; }
+    .u-px  { width: 200px; }
+    .u-pt  { width: 150pt; }
+    .u-em  { width: 12em; }
+    .u-rem { width: 12rem; }
+    .u-pct { width: 50%; }
+    .u-vw  { width: 30vw; }
+
+    
+    .t-left    { text-align: left; }
+    .t-center  { text-align: center; }
+    .t-right   { text-align: right; }
+    .t-justify { text-align: justify; }
+    .t-under   { text-decoration: underline; }
+    .t-over    { text-decoration: overline; }
+    .t-line    { text-decoration: line-through; }
+    .t-upper   { text-transform: uppercase; }
+    .t-lower   { text-transform: lowercase; }
+    .t-cap     { text-transform: capitalize; }
+    .t-indent  { text-indent: 40px; }
+    .t-shadow  { text-shadow: 2px 2px 4px #888; font-size: 1.8rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>CSS Demo Page</h1>
+    <p>Inline, Internal and External CSS</p>
+  </header>
+
+  <nav>
+    <a href="#ways">Three Ways</a>
+    <a href="#selectors">Selectors</a>
+    <a href="#colors">Colours</a>
+    <a href="#units">Units</a>
+    <a href="#typography">Typography</a>
+    <a href="#text">Text Styling</a>
+  </nav>
+
+  <main>
+
+    
+    <section id="ways">
+      <h2>1. Three Ways to Add CSS</h2>
+
+      
+      <p style="color: red; font-size: 18px; font-weight: bold;">
+        Inline CSS: written inside the style attribute of this paragraph (red text).
+      </p>
+
+      
+      <p class="highlight">Internal CSS: written inside the style tag in the head (yellow background).</p>
+
+     
+      <p class="external-text">External CSS: written in style.css and linked to this page (green text).</p>
+
+      <h3>Which one wins? (Cascade)</h3>
+      <p class="cascade">
+        This paragraph has green (external), blue (internal) and red (inline) colour rules.
+        The inline rule is red, and it wins.
+      </p>
+      <p class="cascade" style="color: red;">Result: inline CSS has the highest priority.</p>
+    </section>
+
+   
+    <section id="selectors" class="demo">
+      <h2>2. Selectors</h2>
+
+      <p>Element selector: this is a normal paragraph (<code>p</code>).</p>
+      <p class="highlight">Class selector: <code>.highlight</code></p>
+      <p id="special">ID selector: <code>#special</code></p>
+      <p><span class="group-a">Group A</span> <span class="group-b">Group B</span> Grouping selector: <code>.group-a, .group-b</code></p>
+      <p class="descendant">Descendant selector: this has <em>an emphasised word</em> inside it.</p>
+      <div class="child-demo"><span>Child selector: direct child span</span></div>
+
+      <h3>Adjacent sibling selector</h3>
+      <p>This paragraph comes right after an h3, so it is orange.</p>
+
+      <p>Attribute selector: <a href="https://www.example.com" target="_blank">opens in a new tab</a>
+         and <a href="#ways">stays on this page</a>.</p>
+
+      <p><span class="hover-btn">Pseudo-class: hover over me</span></p>
+
+      <ul class="list-demo">
+        <li>:first-child is bold</li>
+        <li>:nth-child(even) is blue</li>
+        <li>Third item</li>
+        <li>Fourth item is blue too</li>
+      </ul>
+
+      <p class="first-letter">Pseudo-element: the first letter of this paragraph is bigger and red.</p>
+      <p class="before-demo">Pseudo-element ::before adds text before this line.</p>
+    </section>
+
+   
+    <section id="colors">
+      <h2>3. Colours</h2>
+      <span class="swatch c-name">Name<br>tomato</span>
+      <span class="swatch c-hex">HEX<br>#2e7d32</span>
+      <span class="swatch c-rgb">RGB<br>rgb(25,118,210)</span>
+      <span class="swatch c-rgba">RGBA<br>50% transparent</span>
+      <span class="swatch c-hsl">HSL<br>hsl(291,64%,42%)</span>
+    </section>
+
+   
+    <section id="units">
+      <h2>4. Units</h2>
+      <p>Each bar has a different width unit.</p>
+      <div class="unit-bar u-px">200px (pixels)</div>
+      <div class="unit-bar u-pt">150pt (points)</div>
+      <div class="unit-bar u-em">12em (relative to font size)</div>
+      <div class="unit-bar u-rem">12rem (relative to root size)</div>
+      <div class="unit-bar u-pct">50% (of the parent width)</div>
+      <div class="unit-bar u-vw">30vw (of the window width)</div>
+    </section>
+
+   
+    <section id="typography">
+      <h2>5. Typography</h2>
+      <p class="serif">font-family: serif (Georgia)</p>
+      <p class="sans">font-family: sans-serif (Arial)</p>
+      <p class="mono">font-family: monospace (Courier New)</p>
+      <p class="size-big">font-size: 28px</p>
+      <p class="bold">font-weight: bold</p>
+      <p class="light">font-weight: light (300)</p>
+      <p class="italic">font-style: italic</p>
+      <p class="spaced">letter-spacing and word-spacing</p>
+      <p class="tall">line-height: 2.2. This sentence is long enough to wrap onto more than one line so that you can see the larger gap between the lines of text.</p>
+    </section>
+
+   
+    <section id="text">
+      <h2>6. Basic Text Styling</h2>
+      <p class="t-left">text-align: left</p>
+      <p class="t-center">text-align: center</p>
+      <p class="t-right">text-align: right</p>
+      <p class="t-justify">text-align: justify. This text is stretched so that both the left and right edges line up neatly, which you can see when the paragraph is long enough to need more than one line.</p>
+      <p class="t-under">text-decoration: underline</p>
+      <p class="t-over">text-decoration: overline</p>
+      <p class="t-line">text-decoration: line-through</p>
+      <p class="t-upper">text-transform: uppercase</p>
+      <p class="t-lower">TEXT-TRANSFORM: LOWERCASE</p>
+      <p class="t-cap">text-transform: capitalize each word</p>
+      <p class="t-indent">text-indent: the first line of this paragraph is pushed to the right. The rest of the lines start at the normal position.</p>
+      <p class="t-shadow">text-shadow: gives the text a shadow</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>CSS Practical | Inline, Internal and External CSS</p>
+  </footer>
+
+</body>
+</html>
