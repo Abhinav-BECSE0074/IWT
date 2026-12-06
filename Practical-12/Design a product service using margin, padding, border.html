@@ -1,171 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product Card Layout</title>
+  <meta charset="UTF-8">
+  <title>Product Card Layout</title>
 
-    <style>
-       
-        * {
-            box-sizing: border-box;
-        }
+  <style>
+    
+    * {
+      box-sizing: border-box;
+    }
 
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #eef2f7;
-            margin: 0;
-            padding: 30px;
-        }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;                      
+      background-color: #eef1f8;      
+    }
 
-        h1 {
-            text-align: center;
-            color: #23395d;
-            margin-bottom: 30px;
-        }
+    h1 {
+      background-color: #1a237e;
+      color: white;
+      text-align: center;
+      margin: 0;
+      padding: 20px;                 
+    }
 
-       
-        .container {
-            width: 100%;
-            max-width: 1100px;
-            margin: auto;
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            flex-wrap: wrap;
-        }
+    h2 {
+      text-align: center;
+      color: #1a237e;
+    }
 
-        
-        .card {
-            width: 300px;
-            height: 430px;
-            background-color: white;
-            border: 2px solid #d5dce5;
-            border-radius: 12px;
+   
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
 
-            
-            padding: 15px;
+   
+    .card {
+      width: 250px;                   
+      height: 340px;                  
+      background-color: white;        
+      border: 2px solid #1a237e;     
+      border-radius: 8px;
+      margin: 15px;                   
+    }
 
-            
-            margin: 10px;
+    .card-top {
+      height: 100px;
+      color: white;
+      font-size: 22px;
+      text-align: center;
+      padding-top: 35px;
+    }
 
-            text-align: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
+    .blue   { background-color: #1a237e; }
+    .green  { background-color: #2e7d32; }
+    .orange { background-color: #e65100; }
 
-        
-        .card img {
-            width: 100%;
-            height: 170px;
-            object-fit: cover;
-            border-radius: 8px;
-            border: 1px solid #ddd;
-        }
+    .card-body {
+      padding: 15px;
+    }
 
-        .card h2 {
-            color: #23395d;
-            margin: 15px 0 10px;
-        }
+    .card-body h3 {
+      margin: 0 0 8px 0;
+    }
 
-        .card p {
-            color: #555;
-            font-size: 14px;
-            line-height: 1.5;
-            padding: 0 5px;
-        }
+    .price {
+      color: #2e7d32;
+      font-weight: bold;
+      font-size: 20px;
+    }
 
-        .price {
-            color: #16834a;
-            font-size: 21px;
-            font-weight: bold;
-            margin: 15px 0;
-        }
+    button {
+      width: 100%;
+      background-color: #1a237e;
+      color: white;
+      border: none;
+      padding: 10px;
+      margin-top: 12px;
+      font-size: 16px;
+    }
 
-       
-        .card button {
-            width: 100%;
-            padding: 12px;
-            background-color: #23395d;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        .card button:hover {
-            background-color: #16834a;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 35px;
-            color: #666;
-        }
-    </style>
+    /* box-sizing demo */
+    .demo {
+      width: 200px;
+      height: 100px;
+      padding: 20px;
+      border: 5px solid red;
+      background-color: #ffcdd2;
+      margin: 15px;
+    }
+    .box1 { box-sizing: content-box; }   
+    .box2 { box-sizing: border-box; }   
+  </style>
 </head>
-
 <body>
 
-    <h1>Our Products & Services</h1>
+  <h1>Our Products and Services</h1>
 
-    <div class="container">
+  <h2>Product Cards</h2>
+  <div class="container">
 
-       
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"
-                 alt="Headphones">
-
-            <h2>Wireless Headphones</h2>
-
-            <p>
-                Experience high-quality sound with
-                comfortable wireless headphones.
-            </p>
-
-            <div class="price">₹2,499</div>
-
-            <button>Buy Now</button>
-        </div>
-
-       
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"
-                 alt="Smart Watch">
-
-            <h2>Smart Watch</h2>
-
-            <p>
-                Track your fitness, monitor activities
-                and stay connected every day.
-            </p>
-
-            <div class="price">₹3,999</div>
-
-            <button>Buy Now</button>
-        </div>
-
-        
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600"
-                 alt="Laptop">
-
-            <h2>Laptop</h2>
-
-            <p>
-                A powerful laptop for education,
-                programming and office work.
-            </p>
-
-            <div class="price">₹45,999</div>
-
-            <button>Buy Now</button>
-        </div>
-
+    <div class="card">
+      <div class="card-top blue">Smart Watch</div>
+      <div class="card-body">
+        <h3>Smart Watch</h3>
+        <p>Tracks steps and heart rate.</p>
+        <span class="price">Rs. 2,999</span>
+        <button>Buy Now</button>
+      </div>
     </div>
 
-    <footer>
-        © 2026 Product Store | All Rights Reserved
-    </footer>
+    <div class="card">
+      <div class="card-top green">Headphones</div>
+      <div class="card-body">
+        <h3>Headphones</h3>
+        <p>Clear sound, 20 hours battery.</p>
+        <span class="price">Rs. 1,799</span>
+        <button>Buy Now</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top orange">Service</div>
+      <div class="card-body">
+        <h3>Web Design</h3>
+        <p>Simple website for your club.</p>
+        <span class="price">Rs. 4,999</span>
+        <button>Buy Now</button>
+      </div>
+    </div>
+
+  </div>
+
+  <h2>box-sizing Demo</h2>
+  <div class="container">
+    <div class="demo box1">content-box<br>Total width = 250px</div>
+    <div class="demo box2">border-box<br>Total width = 200px</div>
+  </div>
 
 </body>
 </html>
+    
+</htm
