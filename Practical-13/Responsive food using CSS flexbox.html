@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Food Menu - Flexbox</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #fff8f0;
+    }
+
+    /* ---------- HEADER: flex row, items at both ends ---------- */
+    header {
+      display: flex;                    /* turns on flexbox */
+      flex-direction: row;              /* items in a row (default) */
+      justify-content: space-between;   /* first item left, last item right */
+      align-items: center;              /* centre vertically */
+      background-color: #b71c1c;
+      color: white;
+      padding: 15px 20px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    nav {
+      display: flex;
+      gap: 15px;                        /* space between the links */
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+    }
+
+    h2 {
+      text-align: center;
+      color: #b71c1c;
+    }
+
+    /* ---------- MENU: flex row that wraps ---------- */
+    .menu {
+      display: flex;
+      flex-wrap: wrap;                  /* items move to the next line when there is no space */
+      justify-content: center;          /* centre the items in each line */
+      gap: 20px;                        /* space between cards */
+      padding: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* ---------- CARD ----------
+       flex: 1 1 250px  =  flex-grow 1, flex-shrink 1, flex-basis 250px
+       grow   : cards can stretch to fill extra space
+       shrink : cards can become smaller if needed
+       basis  : starting width is 250px                              */
+    .card {
+      flex: 1 1 250px;
+      max-width: 320px;
+      display: flex;
+      flex-direction: column;           /* items go top to bottom inside the card */
+      background-color: white;
+      border: 2px solid #ffcc80;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .card-top {
+      height: 90px;
+      display: flex;
+      justify-content: center;          /* centre horizontally */
+      align-items: center;              /* centre vertically */
+      color: white;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .red    { background-color: #c62828; }
+    .green  { background-color: #2e7d32; }
+    .orange { background-color: #ef6c00; }
+    .brown  { background-color: #6d4c41; }
+    .purple { background-color: #6a1b9a; }
+    .blue   { background-color: #1565c0; }
+
+    .card-body {
+      flex: 1;                          /* body fills the remaining height of the card */
+      display: flex;
+      flex-direction: column;
+      padding: 15px;
+    }
+
+    .card-body h3 {
+      margin: 0 0 8px 0;
+    }
+
+    .card-body p {
+      margin: 0 0 12px 0;
+      color: #555;
+    }
+
+    /* Price and button in one row, one at each end */
+    .bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;                 /* pushes this row to the bottom of the card */
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: bold;
+      color: #2e7d32;
+    }
+
+    button {
+      background-color: #b71c1c;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    footer {
+      background-color: #b71c1c;
+      color: white;
+      text-align: center;
+      padding: 12px;
+    }
+
+    /* ---------- RESPONSIVE: small screens ---------- */
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;         /* stack title and menu */
+        gap: 10px;
+      }
+
+      .card {
+        max-width: 100%;                /* one card per row */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Tasty Bites</h1>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <h2 id="menu">Our Menu</h2>
+
+  <div class="menu">
+
+    <div class="card">
+      <div class="card-top red">Paneer Tikka</div>
+      <div class="card-body">
+        <h3>Paneer Tikka</h3>
+        <p>Grilled paneer cubes with spices and mint chutney.</p>
+        <div class="bottom"><span class="price">Rs. 180</span><button>Order</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top green">Veg Burger</div>
+      <div class="card-body">
+        <h3>Veg Burger</h3>
+        <p>Crispy patty with fresh lettuce, tomato and cheese.</p>
+        <div class="bottom"><span class="price">Rs. 120</span><button>Order</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top orange">Masala Dosa</div>
+      <div class="card-body">
+        <h3>Masala Dosa</h3>
+        <p>Thin crispy dosa filled with spiced potato, served with sambar.</p>
+        <div class="bottom"><span class="price">Rs. 90</span><button>Order</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top brown">Chocolate Cake</div>
+      <div class="card-body">
+        <h3>Chocolate Cake</h3>
+        <p>Soft chocolate cake slice.</p>
+        <div class="bottom"><span class="price">Rs. 110</span><button>Order</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top purple">Cold Coffee</div>
+      <div class="card-body">
+        <h3>Cold Coffee</h3>
+        <p>Chilled coffee blended with ice cream.</p>
+        <div class="bottom"><span class="price">Rs. 80</span><button>Order</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top blue">Fresh Lime Soda</div>
+      <div class="card-body">
+        <h3>Fresh Lime Soda</h3>
+        <p>Sweet or salted, served cold.</p>
+        <div class="bottom"><span class="price">Rs. 50</span><button>Order</button></div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer id="contact">
+    <p>Tasty Bites | Open daily 10 AM - 10 PM</p>
+  </footer>
+
+</body>
+</html>
