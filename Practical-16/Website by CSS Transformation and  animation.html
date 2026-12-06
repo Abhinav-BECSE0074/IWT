@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Transforms, Transitions and Animations</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f6fb;
+      color: #222;
+    }
+
+    header {
+      background-color: #1a237e;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+   
+    header h1 {
+      margin: 0;
+      animation: slideDown 1s ease-out;
+    }
+
+    main {
+      max-width: 950px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    section {
+      background-color: white;
+      padding: 15px 20px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+    }
+
+    h2 {
+      color: #1a237e;
+      border-bottom: 2px solid #ffc107;
+      padding-bottom: 5px;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    p.note { color: #555; font-size: 0.9rem; margin-top: 0; }
+
+   
+    .box {
+      width: 110px;
+      height: 80px;
+      background-color: #1a237e;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.85rem;
+      border-radius: 6px;
+      transition: transform 0.5s;      
+    }
+    .t-translate:hover { transform: translate(20px, -10px); }
+    .t-rotate:hover    { transform: rotate(25deg); }
+    .t-scale:hover     { transform: scale(1.3); }
+    .t-skew:hover      { transform: skew(20deg, 5deg); }
+
+
+    .img-wrap {
+      width: 220px;
+      height: 145px;
+      overflow: hidden;                 
+      border-radius: 8px;
+    }
+
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: transform 0.6s ease, filter 0.6s ease;
+    }
+
+    .zoom:hover   img { transform: scale(1.2); }
+    .rotate:hover img { transform: rotate(8deg) scale(1.3); }
+    .gray img         { filter: grayscale(100%); }
+    .gray:hover   img { filter: grayscale(0%); }
+
+    
+    .btn {
+      background-color: #1a237e;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      
+      transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #3949ab;
+      transform: translateY(-4px);                 
+      box-shadow: 0 6px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn:active {
+      transform: scale(0.95);                      
+    }
+
+    .btn.round:hover { transform: rotate(-4deg) scale(1.1); background-color: #c62828; }
+
+    
+    .btn.pulse {
+      background-color: #2e7d32;
+      animation: pulse 1.5s infinite;
+    }
+
+  
+    .card {
+      width: 200px;
+      padding: 15px;
+      background-color: white;
+      border: 2px solid #c5cae9;
+      border-radius: 8px;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.04);
+      box-shadow: 0 10px 18px rgba(0, 0, 0, 0.25);
+      border-color: #1a237e;
+    }
+
+    .card h3 { margin: 0 0 6px; color: #1a237e; }
+    .card p  { margin: 0; font-size: 0.9rem; }
+
+    
+    .flip {
+      width: 200px;
+      height: 130px;
+      perspective: 600px;             
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+    }
+    .flip:hover .flip-inner { transform: rotateY(180deg); }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-radius: 8px;
+      color: white;
+      backface-visibility: hidden;      
+    }
+    .flip-front { background-color: #1a237e; }
+    .flip-back  { background-color: #c62828; transform: rotateY(180deg); }
+
+    
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 6px solid #c5cae9;
+      border-top-color: #1a237e;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    
+    .ball {
+      width: 40px;
+      height: 40px;
+      background-color: #ef6c00;
+      border-radius: 50%;
+      animation: bounce 0.8s ease-in-out infinite alternate;
+    }
+
+   
+    .slider {
+      width: 60px;
+      height: 40px;
+      background-color: #1a237e;
+      border-radius: 6px;
+      animation: slide 3s ease-in-out infinite alternate;
+    }
+    .slider-track { width: 260px; }
+
+    
+    .bar-track {
+      width: 100%;
+      max-width: 400px;
+      background-color: #e0e0e0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .bar {
+      height: 20px;
+      background-color: #2e7d32;
+      width: 0;
+      animation: grow 3s ease-out 0.5s forwards;   
+    }
+
+    
+    .alert {
+      background-color: #ffebee;
+      color: #b71c1c;
+      border: 2px solid #b71c1c;
+      padding: 10px 16px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+    .alert:hover { animation: shake 0.5s; }
+
+    
+    .blink { color: #c62828; font-weight: bold; animation: fade 1.5s ease-in-out infinite; }
+
+   
+    @keyframes slideDown {
+      from { transform: translateY(-60px); opacity: 0; }
+      to   { transform: translateY(0);     opacity: 1; }
+    }
+
+    @keyframes pulse {
+      0%   { transform: scale(1);    box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.6); }
+      70%  { transform: scale(1.05); box-shadow: 0 0 0 12px rgba(46, 125, 50, 0); }
+      100% { transform: scale(1);    box-shadow: 0 0 0 0 rgba(46, 125, 50, 0); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-60px); }
+    }
+
+    @keyframes slide {
+      0%   { transform: translateX(0);     background-color: #1a237e; }
+      100% { transform: translateX(200px); background-color: #c62828; }
+    }
+
+    @keyframes grow {
+      from { width: 0; }
+      to   { width: 85%; }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%      { transform: translateX(-8px); }
+      40%      { transform: translateX(8px); }
+      60%      { transform: translateX(-8px); }
+      80%      { transform: translateX(8px); }
+    }
+
+    @keyframes fade {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.2; }
+    }
+
+    footer {
+      background-color: #1a237e;
+      color: white;
+      text-align: center;
+      padding: 12px;
+    }
+
+    
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>CSS Transforms, Transitions and Animations</h1>
+    <p>Hover over the elements to see the effects</p>
+  </header>
+
+  <main>
+
+    <section>
+      <h2>1. Transforms (hover over each box)</h2>
+      <div class="row">
+        <div class="box t-translate">translate()</div>
+        <div class="box t-rotate">rotate()</div>
+        <div class="box t-scale">scale()</div>
+        <div class="box t-skew">skew()</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Transitions on Images (hover)</h2>
+      <div class="row">
+        <div class="img-wrap zoom"><img src="img1.jpg" alt="Sunrise with a bright yellow sun"></div>
+        <div class="img-wrap rotate"><img src="img2.jpg" alt="Snowy mountains under a blue sky"></div>
+        <div class="img-wrap gray"><img src="img3.jpg" alt="Play button inside a circle"></div>
+      </div>
+      <p class="note">Zoom, rotate with zoom, and grayscale to colour.</p>
+    </section>
+
+    <section>
+      <h2>3. Buttons</h2>
+      <div class="row">
+        <button class="btn" type="button">Hover and click me</button>
+        <button class="btn round" type="button">Tilt on hover</button>
+        <button class="btn pulse" type="button">Pulse animation</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Cards</h2>
+      <div class="row">
+        <div class="card"><h3>Lift Card</h3><p>Moves up and grows when you hover.</p></div>
+        <div class="flip">
+          <div class="flip-inner">
+            <div class="flip-front">Hover to flip</div>
+            <div class="flip-back">This is the back side</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Keyframe Animations</h2>
+      <div class="row">
+        <div class="spinner" title="Spinner"></div>
+        <div class="ball" title="Bouncing ball"></div>
+        <div class="slider-track"><div class="slider"></div></div>
+        <span class="blink">Live now</span>
+        <div class="alert">Hover to shake</div>
+      </div>
+      <p class="note">Progress bar (grows once and stays):</p>
+      <div class="bar-track"><div class="bar"></div></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>CSS Animation Practical</p>
+  </footer>
+
+</body>
+</html>
