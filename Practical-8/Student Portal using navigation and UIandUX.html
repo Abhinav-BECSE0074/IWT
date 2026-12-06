@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Student portal: view courses, read notices, log in and send feedback.">
+  <title>Student Portal - College Name</title>
+
+  <style>
+    
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6fb; color: #222; line-height: 1.6; }
+    header { background: #1a237e; color: white; padding: 15px 20px; text-align: center; }
+    header h1 { margin: 0; font-size: 1.6rem; }
+
+    
+    nav { background: #283593; text-align: center; padding: 8px; }
+    nav a { color: white; text-decoration: none; padding: 8px 14px; display: inline-block; border-radius: 4px; }
+    nav a:hover, nav a:focus { background: #3949ab; }
+
+    main { max-width: 900px; margin: auto; padding: 20px; }
+    section { background: white; padding: 15px 20px; margin-bottom: 20px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+    h2 { color: #1a237e; margin-top: 0; }
+
+    
+    .cards { display: flex; flex-wrap: wrap; gap: 15px; }
+    .card { flex: 1 1 180px; background: #e8eaf6; padding: 15px; border-radius: 6px; text-align: center; }
+    .card .number { font-size: 1.8rem; font-weight: bold; color: #1a237e; }
+
+    
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #bbb; padding: 8px; text-align: left; }
+    th { background: #1a237e; color: white; }
+
+    
+    .notice { border-left: 4px solid #ffc107; background: #fffbe6; padding: 8px 12px; margin-bottom: 10px; }
+
+    
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input, select, textarea { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #888; border-radius: 4px; font-size: 1rem; box-sizing: border-box; }
+    input:focus, select:focus, textarea:focus, button:focus, a:focus { outline: 3px solid #ffc107; }
+
+   
+    button { background: #1a237e; color: white; border: 0; padding: 10px 20px; margin-top: 15px; margin-right: 8px; border-radius: 4px; font-size: 1rem; cursor: pointer; }
+    button:hover { background: #3949ab; }
+    button.secondary { background: #757575; }
+
+   
+    .message { padding: 10px 14px; border-radius: 4px; margin-top: 15px; display: none; }
+    .success { background: #e8f5e9; color: #1b5e20; border: 1px solid #1b5e20; }
+    .error   { background: #ffebee; color: #b71c1c; border: 1px solid #b71c1c; }
+    .info    { background: #e3f2fd; color: #0d47a1; border: 1px solid #0d47a1; }
+
+    footer { background: #1a237e; color: white; text-align: center; padding: 12px; }
+
+    @media (max-width: 600px) { nav a { display: block; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Chitkara University - Student Portal</h1>
+  </header>
+
+
+  <nav aria-label="Main menu">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#courses">Courses</a>
+    <a href="#notices">Notices</a>
+    <a href="#login">Login</a>
+    <a href="#feedback">Feedback</a>
+  </nav>
+
+  <main>
+
+   
+    <section id="dashboard">
+      <h2>Dashboard</h2>
+      <p>Welcome to the student portal. Here is a quick summary.</p>
+      <div class="cards">
+        <div class="card"><div class="number">5</div>Enrolled Courses</div>
+        <div class="card"><div class="number">82%</div>Attendance</div>
+        <div class="card"><div class="number">3</div>New Notices</div>
+      </div>
+    </section>
+
+    
+    <section id="courses">
+      <h2>My Courses</h2>
+      <table>
+        <caption>Current semester</caption>
+        <thead>
+          <tr><th scope="col">Code</th><th scope="col">Course</th><th scope="col">Faculty</th><th scope="col">Action</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>CS101</td><td>Structured Programming</td><td>Dr. Reema</td><td><button type="button" class="view-btn" data-course="Programming Basics">View</button></td></tr>
+          <tr><td>CS102</td><td>Web Technologies</td><td>Dr.  Renu Popli</td><td><button type="button" class="view-btn" data-course="Web Technologies">View</button></td></tr>
+          <tr><td>CS103</td><td>FCS</td><td>Dr. M. Khan</td><td><button type="button" class="view-btn" data-course="Database Systems">View</button></td></tr>
+        </tbody>
+      </table>
+      <div id="courseMsg" class="message info" role="status"></div>
+    </section>
+
+    
+    <section id="notices">
+      <h2>Notices</h2>
+      <div class="notice"><strong>10 Nov:</strong> Mid-semester exams start from 18 March.</div>
+      <div class="notice"><strong>08 Nov:</strong> Library will remain open till 8 PM during exams.</div>
+      <div class="notice"><strong>05 Nov:</strong> Last date to submit assignments is 12 March.</div>
+    </section>
+
+    
+    <section id="login">
+      <h2>Student Login</h2>
+      <form id="loginForm" novalidate>
+        <label for="roll">Roll Number</label>
+        <input type="text" id="roll" name="roll" placeholder="e.g. 2610990001" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter password" required>
+
+        <button type="submit">Login</button>
+        <button type="reset" class="secondary">Clear</button>
+      </form>
+      <div id="loginMsg" class="message" role="alert"></div>
+    </section>
+
+    
+    <section id="feedback">
+      <h2>Send Feedback</h2>
+      <form id="feedbackForm" novalidate>
+        <label for="fname">Full Name</label>
+        <input type="text" id="fname" name="fname" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="name@Chitkara.com" required>
+
+        <label for="topic">Topic</label>
+        <select id="topic" name="topic" required>
+          <option value="">-- Select a topic --</option>
+          <option>Courses</option>
+          <option>Library</option>
+          <option>Hostel</option>
+          <option>Website</option>
+        </select>
+
+        <label for="comments">Your Feedback</label>
+        <textarea id="comments" name="comments" rows="4" required></textarea>
+
+        <button type="submit">Submit Feedback</button>
+        <button type="reset" class="secondary">Clear</button>
+      </form>
+      <div id="feedbackMsg" class="message" role="alert"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 College Name | Helpdesk: helpdesk@Chitkara.edu</p>
+  </footer>
+
+  <script>
+    function showMessage(id, type, text) {
+      var box = document.getElementById(id);
+      box.className = "message " + type;
+      box.textContent = text;
+      box.style.display = "block";
+    }
+
+    
+    var buttons = document.querySelectorAll(".view-btn");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener("click", function () {
+        showMessage("courseMsg", "info", "Opening details for " + this.getAttribute("data-course") + "...");
+      });
+    }
+
+   
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var roll = document.getElementById("roll").value.trim();
+      var pass = document.getElementById("password").value;
+      if (roll === "" || pass === "") {
+        showMessage("loginMsg", "error", "Please enter both roll number and password.");
+      } else if (pass.length < 6) {
+        showMessage("loginMsg", "error", "Password must be at least 6 characters.");
+      } else {
+        showMessage("loginMsg", "success", "Login successful. Welcome, " + roll + "!");
+      }
+    });
+
+   
+    document.getElementById("feedbackForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = document.getElementById("fname").value.trim();
+      var email = document.getElementById("email").value.trim();
+      var topic = document.getElementById("topic").value;
+      var text = document.getElementById("comments").value.trim();
+      var emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+
+      if (name === "" || email === "" || topic === "" || text === "") {
+        showMessage("feedbackMsg", "error", "Please fill in all the fields.");
+      } else if (!emailOk) {
+        showMessage("feedbackMsg", "error", "Please enter a valid email address.");
+      } else {
+        showMessage("feedbackMsg", "success", "Thank you, " + name + "! Your feedback has been submitted.");
+        this.reset();
+      }
+    });
+
+    
+    document.addEventListener("reset", function () {
+      document.getElementById("loginMsg").style.display = "none";
+      document.getElementById("feedbackMsg").style.display = "none";
+    });
+  </script>
+
+</body>
+</html>
